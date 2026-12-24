@@ -3,9 +3,9 @@ project: hub
 entries:
   - skill: nextjs-app-router
     title: Next.js App Router site with static generation, rebuilt on a schedule and on demand
-    status: planned
-    url:
-    try:
+    status: live
+    url: https://fixwelldemo.com/
+    try: Filter the features on the home page by text or status and open one. Every page is prerendered from the showcase.yml files of the organization's repositories; the footer says when that catalog was last built. An address that does not exist answers with a 404.
     source: app/
     tests: tests/
     runs:
