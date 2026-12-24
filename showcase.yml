@@ -2,7 +2,7 @@
 project: hub
 entries:
   - skill: nextjs-app-router
-    title: Next.js App Router site with static generation and incremental rebuilds
+    title: Next.js App Router site with static generation, rebuilt on a schedule and on demand
     status: planned
     url:
     try:
