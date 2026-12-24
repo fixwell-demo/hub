@@ -54,6 +54,14 @@ jobs:
       - name: Build and start the image as compose.yml runs it, and wait until it is healthy
         run: docker compose up --build --detach --wait --wait-timeout 60
       - run: curl -fsS http://127.0.0.1:3000/healthz
+      - name: Check the status of a skill page, a project page and an unknown skill
+        run: |
+          for check in /skills/nextjs-app-router=200 /projects/hub=200 /skills/no-such-skill=404; do
+            path=${check%=*}
+            status=$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:3000$path")
+            echo "$path $status"
+            test "$status" = "${check#*=}"
+          done
       - name: Show the container log
         if: always()
         run: docker compose logs

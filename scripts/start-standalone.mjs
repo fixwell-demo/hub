@@ -4,18 +4,19 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const standalone = join(root, ".next/standalone");
+const distDir = process.env.NEXT_DIST_DIR || ".next";
+const standalone = join(root, distDir, "standalone");
 const server = join(standalone, "server.js");
 
 if (!existsSync(server)) {
   console.error(
-    ".next/standalone/server.js not found: run npm run build first",
+    `${distDir}/standalone/server.js not found: run npm run build first`,
   );
   process.exit(1);
 }
 
 // The standalone server does not include static assets; it expects them beside it.
-for (const dir of ["public", ".next/static"]) {
+for (const dir of ["public", `${distDir}/static`]) {
   const source = join(root, dir);
   if (existsSync(source)) {
     cpSync(source, join(standalone, dir), { recursive: true });

@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     ".next/**",
     ".next-bad-build/**",
+    ".next-e2e/**",
     "out/**",
     "build/**",
     "coverage/**",

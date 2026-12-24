@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: {
     agentUpgrade: false,
+    // Every unknown slug is rendered and cached on request. Kept in memory only
+    // (which has a size limit), so probing cannot fill the disk; prerendered
+    // pages are still read from the build output.
+    isrFlushToDisk: false,
   },
   turbopack: {
     rules: {

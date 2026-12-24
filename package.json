@@ -18,7 +18,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
+    "test:e2e": "node scripts/build-e2e.mjs && playwright test",
     "audit": "npm audit --audit-level=high",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e && npm run test:bad-build",
     "contracts:update": "UPDATE_CONTRACTS=1 vitest run tests/unit/contracts.test.ts",

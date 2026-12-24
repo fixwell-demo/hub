@@ -19,6 +19,7 @@ secrets/
 node_modules/
 .next/
 .next-bad-build/
+.next-e2e/
 out/
 coverage/
 playwright-report/

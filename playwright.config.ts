@@ -17,8 +17,9 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run start",
-    env: { PORT: "3000" },
+    env: { PORT: "3000", NEXT_DIST_DIR: ".next-e2e" },
     url: `${baseURL}/healthz`,
-    reuseExistingServer: !process.env.CI,
+    // A server already on the port would be serving some other build.
+    reuseExistingServer: false,
   },
 });

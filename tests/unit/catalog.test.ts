@@ -61,6 +61,7 @@ describe("buildCatalog", () => {
       "sample-triage",
       "sample-evals",
       "sample-backups",
+      "sample-markup",
       "sample-rls",
       "sample-job-board",
       "sample-payouts",

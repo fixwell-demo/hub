@@ -3,3 +3,8 @@ entries:
   - skill: sample-backups
     title: Nightly backups
     status: planned
+  # Text that would do damage if a page rendered it as markup.
+  - skill: sample-markup
+    title: 'Markup <img src=x onerror="document.title=1"> in a title'
+    summary: '"><script>document.title="pwned"</script> & <b>bold</b>'
+    status: planned
