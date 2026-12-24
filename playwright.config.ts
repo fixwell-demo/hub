@@ -1,0 +1,24 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const baseURL = "http://127.0.0.1:3000";
+
+export default defineConfig({
+  testDir: "tests/e2e",
+  forbidOnly: Boolean(process.env.CI),
+  retries: process.env.CI ? 1 : 0,
+  reporter: [["list"], ["html", { open: "never" }]],
+  use: { baseURL, trace: "retain-on-failure" },
+  projects: [
+    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    {
+      name: "phone",
+      use: { ...devices["Pixel 7"], viewport: { width: 375, height: 812 } },
+    },
+  ],
+  webServer: {
+    command: "npm run start",
+    env: { HOSTNAME: "127.0.0.1", PORT: "3000" },
+    url: `${baseURL}/healthz`,
+    reuseExistingServer: !process.env.CI,
+  },
+});
