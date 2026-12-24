@@ -54,7 +54,7 @@ export async function loadCatalog(dir: string, org: string): Promise<Catalog> {
 
 export async function getCatalog(): Promise<Catalog> {
   "use cache";
-  // The files cannot change during the life of a build.
+  // The files are part of the build, so they do not change while it is deployed.
   cacheLife("max");
   return loadCatalog(
     process.env.SHOWCASE_FIXTURES_DIR || "fixtures/showcase",

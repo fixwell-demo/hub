@@ -9,7 +9,10 @@ and all data is made up.
 
 ## What is in here
 
-- One page per skill, generated from each project's `showcase.yml`
+- An index of all features, grouped by project, with a filter by text and status
+- One page per skill, generated from each project's `showcase.yml`: status, live link,
+  how to try it, and links to the source and tests
+- One page per project, with its features and repository
 - A viewer for each feature's recent runs (masked)
 - **Next.js** App Router, TypeScript, static generation
 

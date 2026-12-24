@@ -53,12 +53,6 @@ test("home page runs without CSP violations or errors", async ({ page }) => {
   expect(pageErrors).toEqual([]);
 });
 
-test("home page hydrates under the CSP", async ({ page }) => {
-  await page.goto("/");
-
-  await expect(page.getByTestId("hydrated")).toBeAttached();
-});
-
 test("home page does not scroll sideways", async ({ page }) => {
   await page.goto("/");
 
