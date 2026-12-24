@@ -20,12 +20,16 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "audit": "npm audit --audit-level=high",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e && npm run test:bad-build",
+    "contracts:update": "UPDATE_CONTRACTS=1 vitest run tests/unit/contracts.test.ts",
+    "test:bad-build": "node scripts/expect-build-failure.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "~1.66.1",

@@ -1,0 +1,7 @@
+project: sample
+entries:
+  - &e
+    skill: sample
+    title: Sample feature
+    status: planned
+  - *e

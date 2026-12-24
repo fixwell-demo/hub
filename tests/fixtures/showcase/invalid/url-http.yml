@@ -1,0 +1,6 @@
+project: sample
+entries:
+  - skill: sample
+    title: Sample feature
+    status: planned
+    url: http://app.fixwelldemo.com/demo

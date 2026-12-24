@@ -1,0 +1,7 @@
+project: sample
+entries:
+  - skill: sample
+    title: Sample feature
+    status: live
+    try: Open the page and look.
+    source: src/

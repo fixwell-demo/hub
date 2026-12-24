@@ -1,0 +1,5 @@
+project: infra
+entries:
+  - skill: sample-backups
+    title: Nightly backups
+    status: planned

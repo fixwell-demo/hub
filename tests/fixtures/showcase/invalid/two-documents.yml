@@ -1,0 +1,11 @@
+project: sample
+entries:
+  - skill: sample
+    title: Sample feature
+    status: planned
+---
+project: sample
+entries:
+  - skill: sample
+    title: Sample feature
+    status: planned

@@ -5,6 +5,10 @@ const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Lets the failing-build check run without overwriting a good build.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Read with fs, from a path tracing cannot follow.
+  outputFileTracingIncludes: { "/*": ["./fixtures/showcase/*.yml"] },
   poweredByHeader: false,
   reactStrictMode: true,
   cacheComponents: true,

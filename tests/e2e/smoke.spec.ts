@@ -16,6 +16,9 @@ test("home page shows the heading and the demo notice", async ({ page }) => {
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByText("Fictional company, demo data")).toBeVisible();
+  await expect(
+    page.getByText(/\d+ features? across \d+ projects?/),
+  ).toBeVisible();
 });
 
 test("home page asks not to be indexed", async ({ page }) => {

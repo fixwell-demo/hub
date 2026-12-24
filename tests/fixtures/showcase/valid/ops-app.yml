@@ -1,0 +1,27 @@
+project: ops-app
+entries:
+  - skill: sample-rls
+    title: "Row-level security: one tenant per company"
+    status: live
+    summary: |
+      Two demo companies share one database.
+      Each one sees only its own jobs.
+    url: https://app.fixwelldemo.com/demo/rls
+    try: Log in as each demo company and compare the job lists.
+    source: supabase/migrations/
+    tests: supabase/tests/rls.test.sql
+    runs: https://app.fixwelldemo.com/demo/runs?skill=sample-rls
+  - skill: sample-job-board
+    title: Live job board
+    status: live
+    url: https://app.fixwelldemo.com/demo/board
+    try: Open the board in two windows and move a job.
+    source: app/(board)/[company]/
+  - skill: sample-payouts
+    title: Payouts in test mode
+    status: planned
+    url:
+    try:
+    source:
+    tests:
+    runs:

@@ -1,0 +1,5 @@
+project: sample
+entries:
+  - skill: sample
+    title: 123
+    status: planned
