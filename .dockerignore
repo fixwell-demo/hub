@@ -1,0 +1,17 @@
+# Dot files and directories: VCS data, env files, local tool settings.
+.*
+node_modules/
+out/
+build/
+*.pem
+*.key
+*.p12
+secrets/
+*.local.md
+coverage/
+playwright-report/
+test-results/
+tests/
+*.tsbuildinfo
+Dockerfile
+compose.yml
