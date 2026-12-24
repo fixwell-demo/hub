@@ -67,9 +67,10 @@ const common = {
   tests: repoPathSchema
     .nullish()
     .meta({ description: "Path of the tests in the repository." }),
-  runs: httpsUrlSchema
-    .nullish()
-    .meta({ description: "Public endpoint that returns the last runs." }),
+  runs: httpsUrlSchema.nullish().meta({
+    description:
+      "Public endpoint that returns the last runs. Its host must be fixwelldemo.com or a subdomain of it.",
+  }),
 };
 
 const URL_DESCRIPTION = "Where a visitor can try the feature.";

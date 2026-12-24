@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ExternalLink } from "@/components/external-link";
+import { RunsViewer } from "@/components/runs-viewer";
 import { SkillGrid } from "@/components/skill-card";
 import { StatusBadge } from "@/components/status-badge";
 import { projectInfo } from "@/lib/projects";
@@ -149,7 +150,10 @@ export default async function SkillPage({
         </section>
       )}
 
-      {/* Recent runs (skill.runsUrl) go here. */}
+      {skill.status === "live" && skill.runsUrl && (
+        // Keyed, so that rows of one endpoint never show under another.
+        <RunsViewer key={skill.runsUrl} runsUrl={skill.runsUrl} />
+      )}
 
       <section className="mt-12 border-t border-border pt-8">
         <h2 className="text-xl font-semibold wrap-anywhere">{`More from ${label}`}</h2>

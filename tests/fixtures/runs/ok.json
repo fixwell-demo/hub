@@ -1,0 +1,61 @@
+{
+  "skill": "sample-rls",
+  "runs": [
+    {
+      "at": "2026-12-24T10:55:00Z",
+      "input": "j***@example.com asked for jobs of company B",
+      "output": "0 rows: the policy hides other companies",
+      "duration_ms": 85,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:48:00Z",
+      "input": "m***@example.com listed their own jobs",
+      "output": "12 jobs of company A",
+      "duration_ms": 142,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:41:00Z",
+      "input": "Anonymous request for the job list",
+      "output": "401: sign in first",
+      "duration_ms": 12,
+      "result": "error"
+    },
+    {
+      "at": "2026-12-24T10:33:00Z",
+      "input": "a***@example.com opened job 1042 of company A",
+      "output": "1 job",
+      "duration_ms": 64,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:27:00Z",
+      "input": "a***@example.com updated job 2001 of company B",
+      "output": "0 rows updated: not your company",
+      "duration_ms": 97,
+      "result": "error"
+    },
+    {
+      "at": "2026-12-24T10:19:00Z",
+      "input": "Phone ***-0142 searched for a booking",
+      "output": "1 booking, name masked as R*** D***",
+      "duration_ms": 1240,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:11:00Z",
+      "input": "Nightly reset of the demo data",
+      "output": "2 companies and 30 jobs restored",
+      "duration_ms": 125000,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:04:00Z",
+      "input": "k***@example.com exported jobs of company B",
+      "output": "8 jobs written to a file",
+      "duration_ms": 2000,
+      "result": "ok"
+    }
+  ]
+}

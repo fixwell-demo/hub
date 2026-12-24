@@ -1,0 +1,67 @@
+{
+  "skill": "sample-rls",
+  "runs": [
+    {
+      "at": "2026-12-24T10:49:00Z",
+      "input": "Valid run 1",
+      "output": "1 row",
+      "duration_ms": 50,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:30:00Z",
+      "input": "Broken: no output",
+      "duration_ms": 1,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:48:00Z",
+      "input": "Valid run 2",
+      "output": "1 row",
+      "duration_ms": 50,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:29:00Z",
+      "input": "Broken: unknown result",
+      "output": "x",
+      "duration_ms": 1,
+      "result": "maybe"
+    },
+    {
+      "at": "2026-12-24T10:28:00Z",
+      "input": "Broken: negative duration",
+      "output": "x",
+      "duration_ms": -5,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:47:00Z",
+      "input": "Valid run 3",
+      "output": "1 row",
+      "duration_ms": 50,
+      "result": "ok"
+    },
+    {
+      "at": "yesterday",
+      "input": "Broken: bad date",
+      "output": "x",
+      "duration_ms": 1,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:26:00Z",
+      "input": 42,
+      "output": "Broken: number as input",
+      "duration_ms": 1,
+      "result": "ok"
+    },
+    {
+      "at": "2026-12-24T10:46:00Z",
+      "input": "Valid run 4",
+      "output": "1 row",
+      "duration_ms": 50,
+      "result": "ok"
+    }
+  ]
+}

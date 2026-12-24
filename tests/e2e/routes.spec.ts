@@ -19,6 +19,11 @@ const statusButton = (page: Page, name: string) =>
   page.getByRole("group", { name: "Status" }).getByRole("button", { name });
 const resultLine = (page: Page) => page.getByText(/^Showing \d+ of/);
 
+// The runs endpoints are not real here; tests/e2e/runs.spec.ts covers the viewer.
+test.beforeEach(async ({ page }) => {
+  await page.route("https://*.fixwelldemo.com/**", (route) => route.abort());
+});
+
 // The filter only works once the page has hydrated.
 const openHome = (page: Page) => page.goto("/", { waitUntil: "networkidle" });
 

@@ -163,6 +163,45 @@ describe("buildCatalog", () => {
     );
   });
 
+  const withRuns = (runs: string): ShowcaseSourceFile => ({
+    origin: "sample.yml",
+    expectedProject: "sample",
+    text: `project: sample\nentries:\n  - skill: sample\n    title: Sample feature\n    status: planned\n    runs: ${runs}\n`,
+  });
+  const RUNS_PROBLEM =
+    "Invalid showcase.yml in sample.yml:\n  - entries[0].runs: host must be fixwelldemo.com or a subdomain of it";
+
+  it("rejects the fixture with a runs endpoint elsewhere", () => {
+    const text = readFileSync(
+      new URL(
+        "../fixtures/showcase/invalid/runs-foreign-host.yml",
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    expect(
+      failure([{ origin: "sample.yml", expectedProject: "sample", text }]),
+    ).toBe(RUNS_PROBLEM);
+  });
+
+  it.each([
+    "https://example.com/x",
+    "https://fixwelldemo.com.evil.example/x",
+    "https://notfixwelldemo.com/x",
+    // The content security policy only allows the default port.
+    "https://app.fixwelldemo.com:8443/x",
+  ])("rejects the runs endpoint %s", (runs) => {
+    expect(failure([withRuns(runs)])).toBe(RUNS_PROBLEM);
+  });
+
+  it.each([
+    "https://fixwelldemo.com/runs",
+    "https://app.fixwelldemo.com/runs",
+    "https://a.b.FixwellDemo.com:443/runs",
+  ])("accepts the runs endpoint %s", (runs) => {
+    expect(() => buildCatalog([withRuns(runs)], ORG)).not.toThrow();
+  });
+
   it("reports every bad file at once", () => {
     const bad = (name: string) => ({
       origin: `${name}.yml`,

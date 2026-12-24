@@ -11,6 +11,8 @@
   --accent-foreground: #ffffff;
   --live: #166534;
   --live-surface: #dcfce7;
+  --error: #991b1b;
+  --error-surface: #fee2e2;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,6 +26,8 @@
     --accent-foreground: #042f2e;
     --live: #86efac;
     --live-surface: #12301f;
+    --error: #fca5a5;
+    --error-surface: #3b1717;
   }
 }
 
@@ -37,6 +41,8 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-live: var(--live);
   --color-live-surface: var(--live-surface);
+  --color-error: var(--error);
+  --color-error-surface: var(--error-surface);
 }
 
 @layer base {

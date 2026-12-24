@@ -76,7 +76,7 @@
           ]
         },
         "runs": {
-          "description": "Public endpoint that returns the last runs.",
+          "description": "Public endpoint that returns the last runs. Its host must be fixwelldemo.com or a subdomain of it.",
           "anyOf": [
             {
               "type": "string",
@@ -186,7 +186,7 @@
           ]
         },
         "runs": {
-          "description": "Public endpoint that returns the last runs.",
+          "description": "Public endpoint that returns the last runs. Its host must be fixwelldemo.com or a subdomain of it.",
           "anyOf": [
             {
               "type": "string",

@@ -56,6 +56,21 @@ The JSON Schema is in [`contracts/`](contracts/), next to the one for the `runs`
 endpoint; `npm run contracts:update` regenerates both. A file that does not match
 fails the build with a message naming the file and the field.
 
+## Recent runs
+
+The page of a live skill whose entry has a `runs` address shows the last runs of
+that feature. The visitor's browser fetches them from that endpoint, without
+credentials; the hub does not store or proxy them.
+
+- The endpoint has to be `https` on `fixwelldemo.com` or a subdomain of it (the
+  build rejects any other host, and the content security policy blocks it).
+- It has to allow the hub's origin with CORS and answer with JSON. The format is
+  in [`contracts/runs.schema.json`](contracts/runs.schema.json).
+- At most 50 runs are shown, and long text is shortened. Runs that do not match
+  the format are skipped.
+- If the request fails or nothing usable comes back, the page shows "No runs
+  available." and the rest of it works as before.
+
 ## Running it locally
 
 Requirements: Node 22 and npm. Docker is optional.

@@ -23,7 +23,7 @@ export const runsResponseSchema = z.object({
   runs: z
     .array(runSchema)
     .max(50)
-    .meta({ description: "The last runs, most recent first." }),
+    .meta({ description: "The last runs, most recent first, at most 50." }),
 });
 
 export type Run = z.infer<typeof runSchema>;
