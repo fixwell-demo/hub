@@ -55,6 +55,8 @@ jobs:
         run: docker compose up --build --detach --wait --wait-timeout 60
       - run: curl -fsS http://127.0.0.1:3000/healthz
       - name: Check the server compose file
+        env:
+          IMAGE_TAG: check
         run: docker compose -f deploy/compose.yml config --quiet
       - name: Check the status of a skill page, a project page and an unknown skill
         run: |
