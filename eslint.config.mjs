@@ -8,6 +8,7 @@ const eslintConfig = defineConfig([
   // Override default ignores of eslint-config-next.
   globalIgnores([
     ".next/**",
+    ".next-bad-build/**",
     "out/**",
     "build/**",
     "coverage/**",

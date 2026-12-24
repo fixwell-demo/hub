@@ -1,0 +1,12 @@
+project: ai-desk
+entries:
+  - skill: sample-triage
+    title: Inquiry triage
+    status: live
+    url: https://ai.fixwelldemo.com/demo/triage
+    try: Send the sample inquiry and read the suggested category.
+    source: desk/triage.py
+    tests: tests/test_triage.py
+  - skill: sample-evals
+    title: Evaluation report
+    status: planned

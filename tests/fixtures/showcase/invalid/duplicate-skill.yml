@@ -1,0 +1,14 @@
+project: sample
+entries:
+  - skill: first
+    title: Sample feature
+    status: planned
+  - skill: supabase-rls
+    title: Sample feature
+    status: planned
+  - skill: other
+    title: Sample feature
+    status: planned
+  - skill: supabase-rls
+    title: Sample feature
+    status: planned

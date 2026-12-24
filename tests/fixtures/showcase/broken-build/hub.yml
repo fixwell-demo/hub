@@ -1,0 +1,7 @@
+# Deliberately invalid: used to check that a bad file fails the build.
+project: hub
+entries:
+  - skill: sample-broken
+    title: A link that is not https
+    status: planned
+    url: http://app.fixwelldemo.com/demo

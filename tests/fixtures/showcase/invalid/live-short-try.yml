@@ -1,0 +1,8 @@
+project: sample
+entries:
+  - skill: sample
+    title: Sample feature
+    status: live
+    url: https://app.fixwelldemo.com/demo
+    try: Look.
+    source: src/

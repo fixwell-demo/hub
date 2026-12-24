@@ -1,0 +1,6 @@
+owner: someone
+project: sample
+entries:
+  - skill: sample
+    title: Sample feature
+    status: planned

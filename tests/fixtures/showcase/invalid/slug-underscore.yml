@@ -1,0 +1,5 @@
+project: sample
+entries:
+  - skill: Supabase_RLS
+    title: Sample feature
+    status: planned

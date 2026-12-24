@@ -23,6 +23,36 @@ and all data is made up.
 `showcase.yml` lists each feature with its live address, how to try it, and where
 its source and tests are.
 
+## The `showcase.yml` contract
+
+Each project keeps a `showcase.yml` at the root of its repository:
+
+```yaml
+project: ops-app
+entries:
+  - skill: supabase-rls # becomes /skills/supabase-rls
+    title: Row-level security per tenant on Supabase
+    status: live # planned | live
+    summary: Optional longer text about what it shows.
+    url: https://app.fixwelldemo.com/demo/rls
+    try: Log in as the two demo companies and see that each only sees its own jobs.
+    source: supabase/migrations/
+    tests: supabase/tests/rls.test.sql
+    runs: https://app.fixwelldemo.com/demo/runs?skill=supabase-rls # optional
+```
+
+- `skill` and `project` are slugs: lowercase letters, digits and single dashes.
+- Links are `https` only; `source` and `tests` are paths inside the repository.
+- A `live` entry needs `url`, `try` and `source`. In a `planned` entry a key with
+  no value means "not yet".
+- Unknown keys are rejected, and so are YAML anchors and aliases.
+- Skill slugs are unique across the organization.
+- A value that contains a colon followed by a space has to be quoted.
+
+The JSON Schema is in [`contracts/`](contracts/), next to the one for the `runs`
+endpoint; `npm run contracts:update` regenerates both. A file that does not match
+fails the build with a message naming the file and the field.
+
 ## Running it locally
 
 Requirements: Node 22 and npm. Docker is optional.
@@ -40,7 +70,8 @@ npm run check
 ```
 
 `npm run check` runs formatting check, lint, type check, unit tests, a production
-build and the browser smoke tests.
+build, the browser smoke tests and a check that an invalid `showcase.yml` fails the
+build.
 
 To run it in a container, start it with `docker compose up --build` and open
 http://127.0.0.1:3000.

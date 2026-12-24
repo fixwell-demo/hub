@@ -1,7 +1,12 @@
 .next/
+.next-bad-build/
 out/
 coverage/
 playwright-report/
 test-results/
 package-lock.json
 next-env.d.ts
+# Copies of other files, deliberately invalid files, and generated JSON.
+fixtures/
+tests/fixtures/showcase/
+contracts/
