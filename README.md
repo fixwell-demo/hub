@@ -136,6 +136,18 @@ build.
 To run it in a container, start it with `docker compose up --build` and open
 http://127.0.0.1:3000.
 
+## Deployment
+
+`deploy/compose.yml` runs the published image (`ghcr.io/fixwell-demo/hub`) on the
+server: read-only file system, no capabilities, on the reverse proxy's `edge`
+network, routed by Traefik labels for `fixwelldemo.com`. The proxy adds TLS, the
+no-index header and the rate limit.
+
+```sh
+docker compose -f deploy/compose.yml pull
+docker compose -f deploy/compose.yml up -d --wait
+```
+
 ## Configuration
 
 Settings come from environment variables. Copy `.env.example` to `.env` and fill it

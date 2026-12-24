@@ -6,8 +6,8 @@ entries:
     status: planned
     url:
     try:
-    source:
-    tests:
+    source: app/
+    tests: tests/
     runs:
   - skill: vercel-deployment
     title: The same site deployed on Vercel with preview deployments
