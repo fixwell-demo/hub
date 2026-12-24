@@ -1,0 +1,28 @@
+# Runs the published image on the server, behind the shared reverse proxy.
+# The proxy adds TLS, the no-index header, the security headers and the rate limit;
+# the application sends its own Content-Security-Policy.
+services:
+  hub:
+    image: ghcr.io/fixwell-demo/hub:${HUB_TAG:-latest}
+    read_only: true
+    tmpfs:
+      - /tmp
+      # Writable for the unprivileged node user (uid 1000).
+      - /app/.next/cache:uid=1000,gid=1000
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    restart: unless-stopped
+    networks:
+      - edge
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.hub.rule=Host(`fixwelldemo.com`)
+      - traefik.http.routers.hub.entrypoints=websecure
+      - traefik.http.routers.hub.tls=true
+      - traefik.http.services.hub.loadbalancer.server.port=3000
+
+networks:
+  edge:
+    external: true
