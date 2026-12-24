@@ -138,15 +138,19 @@ http://127.0.0.1:3000.
 
 ## Deployment
 
-`deploy/compose.yml` runs the published image (`ghcr.io/fixwell-demo/hub`) on the
-server: read-only file system, no capabilities, on the reverse proxy's `edge`
-network, routed by Traefik labels for `fixwelldemo.com`. The proxy adds TLS, the
-no-index header and the rate limit.
+The publish workflow ends with a deploy job. After the image is built from the
+organization's repositories, checked and pushed (tagged with the commit SHA and
+`latest`), the job sends `deploy/compose.yml` to the server over SSH with a key that
+can do one thing there: deploy this project. The server checks the file against its
+policy, pulls the image for that commit, waits for the health check and puts the
+previous version back if it fails. The job then checks the live site.
 
-```sh
-docker compose -f deploy/compose.yml pull
-docker compose -f deploy/compose.yml up -d --wait
-```
+`deploy/compose.yml` runs the image as an unprivileged user with a read-only file
+system, no capabilities and a memory limit, on the reverse proxy's `edge` network,
+routed by Traefik labels for `fixwelldemo.com`. The proxy adds TLS, the no-index
+header and the rate limit.
+
+The running site needs no secrets: `/opt/fixwell/hub/.env` on the server stays empty.
 
 ## Configuration
 
