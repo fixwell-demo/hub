@@ -21,7 +21,7 @@ and all data is made up.
 | Feature                                                                             | Status                                                                    |
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | Next.js App Router site with static generation, rebuilt on a schedule and on demand | live: [fixwelldemo.com](https://fixwelldemo.com/skills/nextjs-app-router) |
-| The same site deployed on Vercel with preview deployments                           | planned                                                                   |
+| The same site deployed on Vercel with preview deployments                           | live: [hub-rho-orcin.vercel.app](https://hub-rho-orcin.vercel.app/)       |
 
 `showcase.yml` lists each feature with its live address, how to try it, and where
 its source and tests are.
