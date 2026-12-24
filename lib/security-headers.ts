@@ -23,7 +23,6 @@ export function buildCsp({ isDev }: Options): string {
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    ...(isDev ? [] : ["upgrade-insecure-requests"]),
   ];
   return directives.join("; ");
 }

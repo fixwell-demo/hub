@@ -17,7 +17,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run start",
-    env: { HOSTNAME: "127.0.0.1", PORT: "3000" },
+    env: { PORT: "3000" },
     url: `${baseURL}/healthz`,
     reuseExistingServer: !process.env.CI,
   },

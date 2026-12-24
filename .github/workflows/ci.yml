@@ -50,13 +50,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: docker build -t fixwell-hub:ci .
-      - name: Start the image and wait for the health check
-        run: |
-          docker run -d --name hub -p 127.0.0.1:3000:3000 fixwell-hub:ci
-          for _ in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:3000/healthz; then exit 0; fi
-            sleep 1
-          done
-          docker logs hub
-          exit 1
+      - name: Build and start the image as compose.yml runs it, and wait until it is healthy
+        run: docker compose up --build --detach --wait --wait-timeout 60
+      - run: curl -fsS http://127.0.0.1:3000/healthz
+      - name: Show the container log
+        if: always()
+        run: docker compose logs

@@ -26,7 +26,9 @@ const child = spawn(process.execPath, [server], {
   stdio: "inherit",
   env: {
     ...process.env,
-    HOSTNAME: process.env.HOSTNAME || "127.0.0.1",
+    // Not the ambient HOSTNAME: shells in containers and CI set it to the machine
+    // name, and the server would bind to that address.
+    HOSTNAME: process.env.HUB_HOST || "127.0.0.1",
     PORT: process.env.PORT || "3000",
   },
 });

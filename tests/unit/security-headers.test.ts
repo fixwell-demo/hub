@@ -38,7 +38,6 @@ describe("buildCsp", () => {
     expect(prod).toContain("frame-ancestors 'none'");
     expect(prod).toContain("object-src 'none'");
     expect(prod).toContain("base-uri 'self'");
-    expect(prod).toContain("upgrade-insecure-requests");
   });
 
   it("relaxes only what the dev server needs", () => {
@@ -51,7 +50,11 @@ describe("buildCsp", () => {
       "'self'",
       "'unsafe-inline'",
     ]);
-    expect(dev).not.toContain("upgrade-insecure-requests");
+  });
+
+  // Safari applies the directive to loopback too, which breaks the container over http.
+  it("does not upgrade requests, so the image also works over plain http", () => {
+    expect(prod).not.toContain("upgrade-insecure-requests");
   });
 
   it("is a single line without double spaces", () => {

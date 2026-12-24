@@ -5,9 +5,6 @@ services:
     network_mode: bridge
     ports:
       - "127.0.0.1:3000:3000"
-    env_file:
-      - path: .env
-        required: false
     read_only: true
     tmpfs:
       - /tmp
