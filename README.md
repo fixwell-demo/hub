@@ -67,12 +67,19 @@ is running.
   repository of the organization into `.showcase/`, then builds from that.
   Archived repositories, forks, repositories without the file and names that are
   not slugs are left out. `GITHUB_ORG` picks the organization and an optional
-  `GITHUB_TOKEN` raises the API rate limit; both are read from the shell
-  environment, not from `.env`.
+  `GITHUB_TOKEN` raises the API rate limit. The download reads both from the
+  shell environment, not from `.env`, so set `GITHUB_ORG` there: the build uses
+  it for the repository links. The token is used only to list the repositories
+  and read their files through the GitHub API.
 - `docker build --build-arg SHOWCASE_SOURCE=github .` does the same inside the
-  image build. A token can be passed as a build secret,
-  `--secret id=github_token,env=GITHUB_TOKEN`. Docker caches the download with
-  the build step, so add `--no-cache` to read the files again on the same machine.
+  image build, with `--build-arg GITHUB_ORG=...` for another organization. A
+  token can be passed as a build secret, `--secret id=github_token,env=GITHUB_TOKEN`;
+  only the download sees it. Docker caches the download step, so add
+  `--no-cache` to read the files again on the same machine.
+- The organization and the directory of the files are fixed when the site is
+  built; setting them on the running server changes nothing.
+- Source and tests links point at the default branch of each repository
+  (`tree/HEAD`).
 
 The [publish workflow](.github/workflows/publish.yml) rebuilds the image from the
 organization's files and pushes it to `ghcr.io/fixwell-demo/hub`:

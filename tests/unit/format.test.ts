@@ -26,4 +26,11 @@ describe("formatUtc", () => {
   ])("formats %s as %j", (iso, expected) => {
     expect(formatUtc(iso)).toBe(expected);
   });
+
+  it.each(["", "yesterday", "2026-13-01T00:00:00Z"])(
+    "returns %j, not a date, as it is",
+    (value) => {
+      expect(formatUtc(value)).toBe(value);
+    },
+  );
 });

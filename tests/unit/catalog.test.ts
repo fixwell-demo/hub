@@ -74,14 +74,14 @@ describe("buildCatalog", () => {
     );
     expect(findSkill(catalog, "sample-rls")?.source).toEqual({
       path: "supabase/migrations/",
-      href: "https://github.com/fixwell-demo/ops-app/tree/main/supabase/migrations",
+      href: "https://github.com/fixwell-demo/ops-app/tree/HEAD/supabase/migrations",
     });
   });
 
   it("encodes each segment of a path in its link", () => {
     expect(findSkill(catalog, "sample-job-board")?.source).toEqual({
       path: "app/(board)/[company]/",
-      href: "https://github.com/fixwell-demo/ops-app/tree/main/app/(board)/%5Bcompany%5D",
+      href: "https://github.com/fixwell-demo/ops-app/tree/HEAD/app/(board)/%5Bcompany%5D",
     });
   });
 

@@ -69,6 +69,15 @@ async function isRateLimit(response) {
 }
 
 /**
+ * @param {string} what
+ * @param {Response} response
+ */
+async function statusError(what, response) {
+  const limited = (await isRateLimit(response)) ? " (rate limit)" : "";
+  return new Error(`${what} failed with status ${response.status}${limited}`);
+}
+
+/**
  * @param {unknown} value
  * @returns {value is Repository}
  */
@@ -85,16 +94,21 @@ function isRepository(value) {
 }
 
 /**
+ * @param {string} accept
+ * @param {string | undefined} token
+ */
+function apiHeaders(accept, token) {
+  /** @type {Record<string, string>} */
+  const headers = { accept, "x-github-api-version": API_VERSION };
+  if (token) headers.authorization = `Bearer ${token}`;
+  return headers;
+}
+
+/**
  * @param {{ org: string, token: string | undefined, fetch: Fetch, apiUrl: string, timeoutMs: number }} options
  */
 async function listRepositories({ org, token, fetch, apiUrl, timeoutMs }) {
-  /** @type {Record<string, string>} */
-  const headers = {
-    accept: "application/vnd.github+json",
-    "x-github-api-version": API_VERSION,
-  };
-  if (token) headers.authorization = `Bearer ${token}`;
-
+  const headers = apiHeaders("application/vnd.github+json", token);
   /** @type {Repository[]} */
   const repositories = [];
   /** @type {string | undefined} */
@@ -107,10 +121,7 @@ async function listRepositories({ org, token, fetch, apiUrl, timeoutMs }) {
     }
     const response = await request(fetch, url, headers, timeoutMs);
     if (response.status !== 200) {
-      const limited = (await isRateLimit(response)) ? " (rate limit)" : "";
-      throw new Error(
-        `Listing the repositories of ${org} failed with status ${response.status}${limited}`,
-      );
+      throw await statusError(`Listing the repositories of ${org}`, response);
     }
     /** @type {unknown} */
     const body = await response.json().catch(() => undefined);
@@ -167,7 +178,7 @@ async function readCapped(response, url, repo) {
 }
 
 /**
- * @param {{ org: string, token?: string, fetch?: Fetch, apiUrl?: string, rawUrl?: string, timeoutMs?: number, log?: (line: string) => void }} options
+ * @param {{ org: string, token?: string, fetch?: Fetch, apiUrl?: string, timeoutMs?: number, log?: (line: string) => void }} options
  * @returns {Promise<{ files: ShowcaseText[], skipped: Skipped[] }>}
  */
 export async function fetchShowcaseFiles({
@@ -175,7 +186,6 @@ export async function fetchShowcaseFiles({
   token,
   fetch = globalThis.fetch,
   apiUrl = "https://api.github.com",
-  rawUrl = "https://raw.githubusercontent.com",
   timeoutMs = 15000,
   log = console.log,
 }) {
@@ -211,15 +221,18 @@ export async function fetchShowcaseFiles({
       skip(repo.name, reason);
       continue;
     }
-    const url = `${rawUrl}/${org}/${repo.name}/${repo.default_branch}/showcase.yml`;
-    const response = await request(fetch, url, {}, timeoutMs);
+    // Not the raw file host: it serves a branch from a cache that is minutes old.
+    const url = `${apiUrl}/repos/${org}/${repo.name}/contents/showcase.yml?ref=${encodeURIComponent(repo.default_branch)}`;
+    const headers = apiHeaders("application/vnd.github.raw+json", token);
+    const response = await request(fetch, url, headers, timeoutMs);
     if (response.status === 404) {
       skip(repo.name, "no showcase.yml");
       continue;
     }
     if (response.status !== 200) {
-      throw new Error(
-        `Reading the showcase.yml of ${repo.name} failed with status ${response.status}`,
+      throw await statusError(
+        `Reading the showcase.yml of ${repo.name}`,
+        response,
       );
     }
     const { text, bytes } = await readCapped(response, url, repo.name);

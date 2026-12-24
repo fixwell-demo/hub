@@ -10,7 +10,6 @@ import {
 
 const TOKEN = "test-token-not-real";
 const API = "https://api.github.com";
-const RAW = "https://raw.githubusercontent.com";
 const LIST = `${API}/orgs/fixwell-demo/repos?type=public&per_page=100`;
 const PAGE_2 = `${API}/organizations/1/repos?type=public&per_page=100&page=2`;
 
@@ -26,8 +25,8 @@ const list = (repos: unknown, next?: string) =>
   new Response(JSON.stringify(repos), {
     headers: next ? { link: `<${next}>; rel="next"` } : {},
   });
-const file = (name: string, branch = "main") =>
-  `${RAW}/fixwell-demo/${name}/${branch}/showcase.yml`;
+const file = (name: string, ref = "main") =>
+  `${API}/repos/fixwell-demo/${name}/contents/showcase.yml?ref=${ref}`;
 
 type Routes = Record<string, () => Response>;
 
@@ -64,7 +63,7 @@ describe("fetchShowcaseFiles", () => {
       [LIST]: () => list([repo("website")], PAGE_2),
       [PAGE_2]: () => list([repo("ai-desk", { default_branch: "trunk/v2" })]),
       [file("website")]: () => new Response("project: website\n"),
-      [file("ai-desk", "trunk/v2")]: () => new Response("project: ai-desk\n"),
+      [file("ai-desk", "trunk%2Fv2")]: () => new Response("project: ai-desk\n"),
     });
 
     const result = await fetchShowcaseFiles(options);
@@ -80,25 +79,42 @@ describe("fetchShowcaseFiles", () => {
     expect(logs).toContain("read website (17 bytes)");
   });
 
-  it("sends the token to the API host only and follows no redirect", async () => {
+  it("asks the API for the raw file of the default branch", async () => {
     const { calls, options } = stub({
-      [LIST]: () => list([repo("website")]),
+      [LIST]: () => list([repo("website", { default_branch: "release/1.x" })]),
+      [file("website", "release%2F1.x")]: () => new Response("x"),
+    });
+
+    const { files } = await fetchShowcaseFiles(options);
+
+    expect(files).toEqual([{ name: "website", text: "x" }]);
+    const headers = new Headers(calls[1]?.init.headers);
+    expect(headers.get("accept")).toBe("application/vnd.github.raw+json");
+    expect(headers.get("x-github-api-version")).toBe("2026-03-10");
+  });
+
+  it("sends the token with every request, all of them to the API, and follows no redirect", async () => {
+    const { calls, options } = stub({
+      [LIST]: () => list([repo("website")], PAGE_2),
+      [PAGE_2]: () => list([repo("ai-desk")]),
       [file("website")]: () => new Response("x"),
     });
 
     await fetchShowcaseFiles(options);
 
-    const [api, raw] = calls.map(({ init }) => new Headers(init.headers));
-    expect(api?.get("authorization")).toBe(`Bearer ${TOKEN}`);
-    expect(api?.get("accept")).toBe("application/vnd.github+json");
-    expect(api?.get("x-github-api-version")).toBe("2026-03-10");
-    expect(api?.get("user-agent")).toBe("fixwell-hub-build");
-    expect(raw?.get("authorization")).toBeNull();
-    expect(raw?.get("user-agent")).toBe("fixwell-hub-build");
-    for (const { init } of calls) {
+    expect(calls).toHaveLength(4);
+    for (const { url, init } of calls) {
+      expect(url.startsWith(`${API}/`)).toBe(true);
+      const headers = new Headers(init.headers);
+      expect(headers.get("authorization")).toBe(`Bearer ${TOKEN}`);
+      expect(headers.get("user-agent")).toBe("fixwell-hub-build");
       expect(init.redirect).toBe("error");
       expect(init.signal).toBeInstanceOf(AbortSignal);
+      expect(url).not.toContain(TOKEN);
     }
+    expect(new Headers(calls[0]?.init.headers).get("accept")).toBe(
+      "application/vnd.github+json",
+    );
   });
 
   it("sends no authorization without a token", async () => {
@@ -201,6 +217,18 @@ describe("fetchShowcaseFiles", () => {
         [file("website")]: () => new Response("boom", { status: 500 }),
       },
       /website.*500/,
+    ],
+    [
+      "a rate limit reading a file",
+      {
+        [LIST]: () => list([repo("website")]),
+        [file("website")]: () =>
+          new Response("{}", {
+            status: 429,
+            headers: { "retry-after": "60" },
+          }),
+      },
+      /website.*429.*rate limit/,
     ],
     [
       "a file over 64 KiB",

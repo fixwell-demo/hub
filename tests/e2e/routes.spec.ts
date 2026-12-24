@@ -132,7 +132,7 @@ test("a card leads to the page of a live skill", async ({ page }) => {
     page.getByRole("link", { name: /supabase\/migrations/ }),
   ).toHaveAttribute(
     "href",
-    "https://github.com/fixwell-demo/ops-app/tree/main/supabase/migrations",
+    "https://github.com/fixwell-demo/ops-app/tree/HEAD/supabase/migrations",
   );
   await expect(
     page.getByRole("link", { name: /supabase\/tests\/rls\.test\.sql/ }),
@@ -284,4 +284,30 @@ test("the filter works from the keyboard", async ({ page }) => {
     "true",
   );
   await expect(cards(page)).toHaveCount(3);
+});
+
+// The stylesheet is generated from class names found in source files. A showcase.yml
+// is data from other repositories, so nothing in it may be read as a class name.
+test("text in a showcase.yml cannot add rules to the stylesheet", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+
+  const hrefs = await page
+    .locator('link[rel="stylesheet"]')
+    .evaluateAll((links) =>
+      links.map((link) => (link as HTMLLinkElement).href),
+    );
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const href of hrefs) {
+    expect(await (await request.get(href)).text()).not.toContain(
+      "INJECTED_BY_YAML",
+    );
+  }
+  const before = await page.evaluate(
+    () => getComputedStyle(document.body, "::before").content,
+  );
+  expect(before).toBe("none");
+  await expect(page.locator("footer")).toBeVisible();
 });

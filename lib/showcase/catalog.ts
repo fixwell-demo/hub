@@ -46,7 +46,8 @@ const ORG_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
 
 function link(repoUrl: string, path: string): SkillLink {
   const segments = path.replace(/\/+$/, "").split("/").map(encodeURIComponent);
-  return { path, href: `${repoUrl}/tree/main/${segments.join("/")}` };
+  // HEAD is the default branch of the repository, whatever it is called.
+  return { path, href: `${repoUrl}/tree/HEAD/${segments.join("/")}` };
 }
 
 function toSkill(

@@ -8,3 +8,5 @@ entries:
     title: 'Markup <img src=x onerror="document.title=1"> in a title'
     summary: '"><script>document.title="pwned"</script> & <b>bold</b>'
     status: planned
+# A comment is never validated, so it must not reach the stylesheet either:
+# [body:not(&)]:before:content-['INJECTED_BY_YAML'] [footer:not(&)]:hidden

@@ -12,13 +12,18 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 # fixtures: the files in fixtures/showcase. github: those of the organization's repositories.
 ARG SHOWCASE_SOURCE=fixtures
-# The optional token exists only while this instruction runs.
-RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN,required=false \
+ARG GITHUB_ORG=fixwell-demo
+# The optional token is mounted for this instruction only, and only the fetch
+# script, which uses no dependencies, is given it.
+RUN --mount=type=secret,id=github_token,required=false \
   case "$SHOWCASE_SOURCE" in \
-    fixtures) npm run build ;; \
-    github) npm run build:live ;; \
+    fixtures) ;; \
+    github) GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null || true)" \
+      node scripts/fetch-showcase.mjs .showcase ;; \
     *) echo "SHOWCASE_SOURCE must be fixtures or github, not '$SHOWCASE_SOURCE'" >&2; exit 1 ;; \
-  esac && mkdir -p public
+  esac
+RUN if [ "$SHOWCASE_SOURCE" = github ]; then export SHOWCASE_DIR=.showcase; fi; \
+  npm run build && mkdir -p public
 
 FROM base AS runner
 WORKDIR /app

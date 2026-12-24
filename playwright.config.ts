@@ -20,8 +20,6 @@ export default defineConfig({
     env: {
       PORT: "3000",
       NEXT_DIST_DIR: ".next-e2e",
-      // Paths that were not prerendered are rendered from the same test catalog.
-      SHOWCASE_DIR: "tests/fixtures/showcase/valid",
     },
     url: `${baseURL}/healthz`,
     // A server already on the port would be serving some other build.
