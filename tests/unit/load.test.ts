@@ -2,9 +2,12 @@ import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { allSkills } from "@/lib/showcase/catalog";
-import { loadCatalog, readFixtureFiles } from "@/lib/showcase/load";
+import { getCatalog, loadCatalog, readFixtureFiles } from "@/lib/showcase/load";
+
+// Only works inside Next.
+vi.mock("next/cache", () => ({ cacheLife: () => {} }));
 
 // Inside the project (the loader requires it) and ignored by git.
 mkdirSync("test-results", { recursive: true });
@@ -42,6 +45,35 @@ describe("loadCatalog", () => {
       "fixwell-demo",
     );
     expect(catalog.projects).toHaveLength(3);
+  });
+});
+
+describe("getCatalog", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+  });
+
+  it("reads SHOWCASE_DIR and says when the catalog was built", async () => {
+    vi.useFakeTimers({
+      now: new Date("2026-12-24T11:00:00Z"),
+      toFake: ["Date"],
+    });
+    vi.stubEnv("SHOWCASE_DIR", "tests/fixtures/showcase/valid");
+
+    const catalog = await getCatalog();
+
+    expect(catalog.builtAt).toBe("2026-12-24T11:00:00.000Z");
+    expect(catalog.projects).toHaveLength(3);
+    // Cached results have to survive serialisation.
+    expect(JSON.parse(JSON.stringify(catalog))).toStrictEqual(catalog);
+  });
+
+  it("keeps the time set by the build", async () => {
+    vi.stubEnv("SHOWCASE_DIR", "tests/fixtures/showcase/valid");
+    vi.stubEnv("CATALOG_BUILT_AT", "2026-01-02T03:04:05.000Z");
+
+    expect((await getCatalog()).builtAt).toBe("2026-01-02T03:04:05.000Z");
   });
 });
 

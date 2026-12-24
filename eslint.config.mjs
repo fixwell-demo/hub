@@ -10,6 +10,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     ".next-bad-build/**",
     ".next-e2e/**",
+    ".showcase/**",
     "out/**",
     "build/**",
     "coverage/**",

@@ -43,6 +43,34 @@ test("home lists every skill under its project, in display order", async ({
   ).toBeVisible();
 });
 
+for (const path of ["/", "/skills/sample-rls"]) {
+  test(`${path} says when the catalog was built`, async ({ page }) => {
+    await page.goto(path);
+
+    const footer = page.getByRole("contentinfo");
+    await expect(footer).toContainText(
+      /Catalog built \d{1,2} \w{3} \d{4}, \d{2}:\d{2} UTC/,
+    );
+    await expect(footer.locator("time")).toHaveAttribute(
+      "datetime",
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/,
+    );
+  });
+}
+
+test("a page rendered on request shows the time of the build too", async ({
+  page,
+}) => {
+  const time = page.getByRole("contentinfo").locator("time");
+  await page.goto("/");
+  const built = await time.getAttribute("datetime");
+
+  // Not prerendered, so the server renders it now.
+  await page.goto("/skills/rendered-on-request");
+
+  await expect(time).toHaveAttribute("datetime", built ?? "missing");
+});
+
 test("the text filter narrows and restores the list", async ({ page }) => {
   await openHome(page);
 

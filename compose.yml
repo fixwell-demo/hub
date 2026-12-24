@@ -1,6 +1,9 @@
 services:
   hub:
-    build: .
+    build:
+      context: .
+      args:
+        SHOWCASE_SOURCE: ${SHOWCASE_SOURCE:-fixtures}
     # One service needs no network of its own; the default bridge is enough.
     network_mode: bridge
     ports:

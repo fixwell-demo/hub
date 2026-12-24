@@ -56,6 +56,41 @@ The JSON Schema is in [`contracts/`](contracts/), next to the one for the `runs`
 endpoint; `npm run contracts:update` regenerates both. A file that does not match
 fails the build with a message naming the file and the field.
 
+## Where the data comes from
+
+The site is built from a fixed set of files; nothing is read from GitHub while it
+is running.
+
+- By default they are the files in `fixtures/showcase/`. `npm run build`, the
+  tests and pull requests use them and need no network.
+- `npm run build:live` first downloads the `showcase.yml` of every public
+  repository of the organization into `.showcase/`, then builds from that.
+  Archived repositories, forks, repositories without the file and names that are
+  not slugs are left out. `GITHUB_ORG` picks the organization and an optional
+  `GITHUB_TOKEN` raises the API rate limit; both are read from the shell
+  environment, not from `.env`.
+- `docker build --build-arg SHOWCASE_SOURCE=github .` does the same inside the
+  image build. A token can be passed as a build secret,
+  `--secret id=github_token,env=GITHUB_TOKEN`. Docker caches the download with
+  the build step, so add `--no-cache` to read the files again on the same machine.
+
+The [publish workflow](.github/workflows/publish.yml) rebuilds the image from the
+organization's files and pushes it to `ghcr.io/fixwell-demo/hub`:
+
+- on every push to `main`
+- every six hours
+- when started by hand
+- when another repository sends a `repository_dispatch` event of type
+  `showcase-changed`, which needs a token allowed to do that on this repository:
+
+  ```sh
+  gh api repos/fixwell-demo/hub/dispatches -f event_type=showcase-changed
+  ```
+
+A bad file fails the rebuild, and the previously published image stays.
+
+The footer of every page says when the catalog was built.
+
 ## Recent runs
 
 The page of a live skill whose entry has a `runs` address shows the last runs of

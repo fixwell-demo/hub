@@ -10,7 +10,15 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
-RUN npm run build && mkdir -p public
+# fixtures: the files in fixtures/showcase. github: those of the organization's repositories.
+ARG SHOWCASE_SOURCE=fixtures
+# The optional token exists only while this instruction runs.
+RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN,required=false \
+  case "$SHOWCASE_SOURCE" in \
+    fixtures) npm run build ;; \
+    github) npm run build:live ;; \
+    *) echo "SHOWCASE_SOURCE must be fixtures or github, not '$SHOWCASE_SOURCE'" >&2; exit 1 ;; \
+  esac && mkdir -p public
 
 FROM base AS runner
 WORKDIR /app

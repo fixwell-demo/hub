@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "@/components/external-link";
+import { formatUtc } from "@/lib/format";
+import { getCatalog } from "@/lib/showcase/load";
 import { DEMO_NOTICE, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
@@ -12,7 +14,9 @@ export const metadata: Metadata = {
 
 const COLUMN = "mx-auto w-full max-w-5xl px-4 sm:px-6";
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { builtAt } = await getCatalog();
+
   return (
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
@@ -43,6 +47,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <p>
               Fixwell is a fictional company. This is a working demo lab by
               Andrei Hurjui; all data is made up.
+            </p>
+            <p className="mt-1">
+              Catalog built <time dateTime={builtAt}>{formatUtc(builtAt)}</time>
             </p>
             <ExternalLink
               href="https://github.com/fixwell-demo"

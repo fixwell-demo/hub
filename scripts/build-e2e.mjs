@@ -3,7 +3,7 @@ import { nextBuild } from "./lib/next-build.mjs";
 
 const build = nextBuild({
   distDir: ".next-e2e",
-  fixturesDir: "tests/fixtures/showcase/valid",
+  showcaseDir: "tests/fixtures/showcase/valid",
 });
 
 process.stdout.write(`${build.stdout ?? ""}${build.stderr ?? ""}`);
