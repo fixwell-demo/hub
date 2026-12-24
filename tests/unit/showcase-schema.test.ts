@@ -68,7 +68,35 @@ describe("showcaseFileSchema", () => {
     "https://app.fixwelldemo.com/a\u0000b",
     "https://",
     "HTTPS://app.fixwelldemo.com/",
+    "https://localhost./x",
+    "https://127.0.0.1/",
+    "https://169.254.169.254/x",
+    "https://[::1]/",
+    "https://\\evil.example/",
+    "https://app.fixwelldemo.com\\@evil.example/",
+    "https://app.fixwelldemo.com/\u202Ex",
+    "https://app.fixwelldemo.com/\u0085",
+    "https://b\u00fccher.example/",
   ])("rejects the url %j", (url) => {
     expect(accepts({ ...live, url })).toBe(false);
+  });
+
+  it.each([
+    "https://app.fixwelldemo.com",
+    "https://app.fixwelldemo.com:8443/demo/runs?skill=sample&n=5#top",
+    "https://xn--bcher-kva.example/caf\u00e9",
+  ])("accepts the url %j", (url) => {
+    expect(accepts({ ...live, url })).toBe(true);
+  });
+
+  it.each([
+    "abc\u202Edef",
+    "abc\u0085",
+    "abc\u007f",
+    "abc\u200Bdef",
+    "a\u2028b",
+  ])("rejects invisible characters in the title %j", (title) => {
+    expect(accepts({ ...live, title })).toBe(false);
+    expect(accepts({ ...live, summary: title })).toBe(false);
   });
 });

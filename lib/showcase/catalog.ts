@@ -61,11 +61,12 @@ function toSkill(
     project,
   };
   if (entry.summary) skill.summary = entry.summary;
-  if (entry.url) skill.url = entry.url;
+  // Normalised, so that the text shown for a link is where the browser goes.
+  if (entry.url) skill.url = new URL(entry.url).href;
   if (entry.try) skill.try = entry.try;
   if (entry.source) skill.source = link(repoUrl, entry.source);
   if (entry.tests) skill.tests = link(repoUrl, entry.tests);
-  if (entry.runs) skill.runsUrl = entry.runs;
+  if (entry.runs) skill.runsUrl = new URL(entry.runs).href;
   return skill;
 }
 

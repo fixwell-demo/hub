@@ -45,6 +45,7 @@
           "type": "string",
           "minLength": 3,
           "maxLength": 120,
+          "pattern": "^[^\\p{C}\\u2028\\u2029]*$",
           "description": "Name of the feature."
         },
         "summary": {
@@ -53,7 +54,8 @@
             {
               "type": "string",
               "minLength": 0,
-              "maxLength": 600
+              "maxLength": 600,
+              "pattern": "^(?:[^\\p{C}\\u2028\\u2029]|\\n)*$"
             },
             {
               "type": "null"
@@ -79,7 +81,7 @@
             {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^https:\\/\\/\\S+$"
+              "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
             },
             {
               "type": "null"
@@ -97,7 +99,7 @@
             {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^https:\\/\\/\\S+$"
+              "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
             },
             {
               "type": "null"
@@ -110,7 +112,8 @@
             {
               "type": "string",
               "minLength": 0,
-              "maxLength": 600
+              "maxLength": 600,
+              "pattern": "^(?:[^\\p{C}\\u2028\\u2029]|\\n)*$"
             },
             {
               "type": "null"
@@ -152,6 +155,7 @@
           "type": "string",
           "minLength": 3,
           "maxLength": 120,
+          "pattern": "^[^\\p{C}\\u2028\\u2029]*$",
           "description": "Name of the feature."
         },
         "summary": {
@@ -160,7 +164,8 @@
             {
               "type": "string",
               "minLength": 0,
-              "maxLength": 600
+              "maxLength": 600,
+              "pattern": "^(?:[^\\p{C}\\u2028\\u2029]|\\n)*$"
             },
             {
               "type": "null"
@@ -186,7 +191,7 @@
             {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^https:\\/\\/\\S+$"
+              "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
             },
             {
               "type": "null"
@@ -201,13 +206,14 @@
         "url": {
           "type": "string",
           "maxLength": 300,
-          "pattern": "^https:\\/\\/\\S+$",
+          "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$",
           "description": "Where a visitor can try the feature."
         },
         "try": {
           "type": "string",
           "minLength": 10,
           "maxLength": 600,
+          "pattern": "^(?:[^\\p{C}\\u2028\\u2029]|\\n)*$",
           "description": "What a visitor should do to try it."
         },
         "source": {

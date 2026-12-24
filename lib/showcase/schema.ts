@@ -10,17 +10,16 @@ export const slugSchema = z
 
 const URL_MESSAGE = "must be an https URL";
 
-function isPublicHttpsUrl(value: string): boolean {
-  // The URL parser silently drops or encodes these, so check the raw text.
-  if (/[\s\p{Cc}]/u.test(value)) return false;
+// Host: dot-separated ASCII labels ending in a name, so no credentials, no IP
+// literal, no single-label or dot-terminated host. Then no whitespace and no
+// control or invisible format characters. Kept as one pattern so that the
+// generated JSON Schema carries the same rule.
+const HTTPS_URL =
+  /^https:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\d{1,5})?(?:[/?#][^\s\p{C}]*)?$/u;
+
+function parsesAsHttps(value: string): boolean {
   try {
-    const url = new URL(value);
-    return (
-      url.protocol === "https:" &&
-      url.username === "" &&
-      url.password === "" &&
-      url.hostname.includes(".")
-    );
+    return new URL(value).protocol === "https:";
   } catch {
     return false;
   }
@@ -29,8 +28,8 @@ function isPublicHttpsUrl(value: string): boolean {
 export const httpsUrlSchema = z
   .string()
   .max(300)
-  .regex(/^https:\/\/\S+$/, { error: URL_MESSAGE, abort: true })
-  .refine(isPublicHttpsUrl, { error: URL_MESSAGE });
+  .regex(HTTPS_URL, { error: URL_MESSAGE, abort: true })
+  .refine(parsesAsHttps, { error: URL_MESSAGE });
 
 export const repoPathSchema = z
   .string()
@@ -41,16 +40,18 @@ export const repoPathSchema = z
     abort: true,
   });
 
-// C0 control characters; multi-line text also allows a newline.
+// No control or invisible format characters (which could reorder or hide text) and
+// no Unicode line separators; multi-line text also allows a newline. Patterns, so
+// that the generated JSON Schema carries the same rule.
+const SINGLE_LINE = /^[^\p{C}\u2028\u2029]*$/u;
+const MULTI_LINE = /^(?:[^\p{C}\u2028\u2029]|\n)*$/u;
+
 function text(min: number, max: number, { multiline = false } = {}) {
-  const forbidden = multiline
-    ? /[\u0000-\u0009\u000b-\u001f]/
-    : /[\u0000-\u001f]/;
   return z
     .string()
     .min(min)
     .max(max)
-    .refine((value) => !forbidden.test(value), {
+    .regex(multiline ? MULTI_LINE : SINGLE_LINE, {
       error: "must not contain control characters",
     });
 }

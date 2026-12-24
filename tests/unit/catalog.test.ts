@@ -84,6 +84,33 @@ describe("buildCatalog", () => {
     });
   });
 
+  it("stores links in their normalised form", () => {
+    const [project] = buildCatalog(
+      [
+        {
+          origin: "sample.yml",
+          expectedProject: "sample",
+          text: [
+            "project: sample",
+            "entries:",
+            "  - skill: sample",
+            "    title: Sample feature",
+            "    status: live",
+            "    url: https://APP.fixwelldemo.com",
+            "    try: Open the page and look.",
+            "    source: src/",
+            "    runs: https://APP.fixwelldemo.com/runs?skill=sample",
+          ].join("\n"),
+        },
+      ],
+      "fixwell-demo",
+    ).projects;
+    expect(project?.skills[0]).toMatchObject({
+      url: "https://app.fixwelldemo.com/",
+      runsUrl: "https://app.fixwelldemo.com/runs?skill=sample",
+    });
+  });
+
   it("leaves absent and null fields out", () => {
     expect(findSkill(catalog, "sample-payouts")).toStrictEqual({
       slug: "sample-payouts",
