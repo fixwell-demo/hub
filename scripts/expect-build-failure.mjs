@@ -11,7 +11,7 @@ const expected = [
 
 const build = nextBuild({
   distDir,
-  fixturesDir: "tests/fixtures/showcase/broken-build",
+  showcaseDir: "tests/fixtures/showcase/broken-build",
 });
 rmSync(join(root, distDir), { recursive: true, force: true });
 

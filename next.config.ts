@@ -1,10 +1,24 @@
 import type { NextConfig } from "next";
+import { catalogBuiltAt } from "./lib/build-env";
 import { securityHeaders } from "./lib/security-headers";
 
 const isDev = process.env.NODE_ENV === "development";
-const showcaseDir = process.env.SHOWCASE_FIXTURES_DIR || "fixtures/showcase";
+const showcaseDir = process.env.SHOWCASE_DIR || "fixtures/showcase";
+const githubOrg = process.env.GITHUB_ORG || "fixwell-demo";
+// Kept in the environment so build workers share one value.
+process.env.CATALOG_BUILT_AT = catalogBuiltAt(
+  process.env.CATALOG_BUILT_AT,
+  new Date(),
+);
 
 const nextConfig: NextConfig = {
+  // Inlined into the build. The server renders some pages later, without the
+  // build's environment, and they must agree with the prerendered ones.
+  env: {
+    CATALOG_BUILT_AT: process.env.CATALOG_BUILT_AT,
+    GITHUB_ORG: githubOrg,
+    SHOWCASE_DIR: showcaseDir,
+  },
   output: "standalone",
   // Lets the failing-build check run without overwriting a good build.
   distDir: process.env.NEXT_DIST_DIR || ".next",

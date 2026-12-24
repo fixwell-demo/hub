@@ -10,7 +10,20 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
-RUN npm run build && mkdir -p public
+# fixtures: the files in fixtures/showcase. github: those of the organization's repositories.
+ARG SHOWCASE_SOURCE=fixtures
+ARG GITHUB_ORG=fixwell-demo
+# The optional token is mounted for this instruction only, and only the fetch
+# script, which uses no dependencies, is given it.
+RUN --mount=type=secret,id=github_token,required=false \
+  case "$SHOWCASE_SOURCE" in \
+    fixtures) ;; \
+    github) GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null || true)" \
+      node scripts/fetch-showcase.mjs .showcase ;; \
+    *) echo "SHOWCASE_SOURCE must be fixtures or github, not '$SHOWCASE_SOURCE'" >&2; exit 1 ;; \
+  esac
+RUN if [ "$SHOWCASE_SOURCE" = github ]; then export SHOWCASE_DIR=.showcase; fi; \
+  npm run build && mkdir -p public
 
 FROM base AS runner
 WORKDIR /app

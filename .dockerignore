@@ -12,6 +12,8 @@ coverage/
 playwright-report/
 test-results/
 tests/
+# The image fetches its own.
+.showcase/
 *.tsbuildinfo
 Dockerfile
 compose.yml

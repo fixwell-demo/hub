@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "showcase:fetch": "node scripts/fetch-showcase.mjs .showcase",
+    "build:live": "npm run showcase:fetch && SHOWCASE_DIR=.showcase next build",
     "start": "node scripts/start-standalone.mjs",
     "lint": "eslint",
     "lint:fix": "eslint --fix",

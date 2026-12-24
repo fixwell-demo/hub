@@ -52,12 +52,17 @@ export async function loadCatalog(dir: string, org: string): Promise<Catalog> {
   return buildCatalog(await readFixtureFiles(dir), org);
 }
 
-export async function getCatalog(): Promise<Catalog> {
+export type BuiltCatalog = Catalog & { builtAt: string };
+
+export async function getCatalog(): Promise<BuiltCatalog> {
   "use cache";
   // The files are part of the build, so they do not change while it is deployed.
   cacheLife("max");
-  return loadCatalog(
-    process.env.SHOWCASE_FIXTURES_DIR || "fixtures/showcase",
+  const catalog = await loadCatalog(
+    process.env.SHOWCASE_DIR || "fixtures/showcase",
     process.env.GITHUB_ORG || "fixwell-demo",
   );
+  // Set by next.config.ts when building; the clock only serves outside Next.
+  const builtAt = process.env.CATALOG_BUILT_AT || new Date().toISOString();
+  return { ...catalog, builtAt };
 }

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 export const root = fileURLToPath(new URL("../..", import.meta.url));
 
-export function nextBuild({ distDir, fixturesDir }) {
+export function nextBuild({ distDir, showcaseDir }) {
   // `next build` adds the types of a custom dist directory to these files.
   const rewritten = ["tsconfig.json", "next-env.d.ts"].map((name) => {
     const path = join(root, name);
@@ -23,7 +23,7 @@ export function nextBuild({ distDir, fixturesDir }) {
       env: {
         ...process.env,
         NEXT_DIST_DIR: distDir,
-        SHOWCASE_FIXTURES_DIR: fixturesDir,
+        SHOWCASE_DIR: showcaseDir,
       },
     });
   } finally {

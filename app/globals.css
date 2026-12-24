@@ -1,4 +1,9 @@
-@import "tailwindcss";
+/* Class names are collected from these two directories only. By default every text
+   file in the project is scanned, and that includes the showcase.yml files of other
+   repositories, whose content must never end up as rules in this stylesheet. */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
 
 :root {
   color-scheme: light dark;
