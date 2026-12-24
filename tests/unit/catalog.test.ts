@@ -190,6 +190,8 @@ describe("buildCatalog", () => {
     "https://notfixwelldemo.com/x",
     // The content security policy only allows the default port.
     "https://app.fixwelldemo.com:8443/x",
+    // The published pattern is literal: lower case and no port.
+    "https://a.b.FixwellDemo.com:443/runs",
   ])("rejects the runs endpoint %s", (runs) => {
     expect(failure([withRuns(runs)])).toBe(RUNS_PROBLEM);
   });
@@ -197,7 +199,7 @@ describe("buildCatalog", () => {
   it.each([
     "https://fixwelldemo.com/runs",
     "https://app.fixwelldemo.com/runs",
-    "https://a.b.FixwellDemo.com:443/runs",
+    "https://a.b.fixwelldemo.com/runs?skill=sample#top",
   ])("accepts the runs endpoint %s", (runs) => {
     expect(() => buildCatalog([withRuns(runs)], ORG)).not.toThrow();
   });

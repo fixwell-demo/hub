@@ -81,7 +81,14 @@
             {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
+              "allOf": [
+                {
+                  "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
+                },
+                {
+                  "pattern": "^https:\\/\\/(?:[A-Za-z0-9-]+\\.)*fixwelldemo\\.com(?:[/?#].*)?$"
+                }
+              ]
             },
             {
               "type": "null"
@@ -191,7 +198,14 @@
             {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
+              "allOf": [
+                {
+                  "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
+                },
+                {
+                  "pattern": "^https:\\/\\/(?:[A-Za-z0-9-]+\\.)*fixwelldemo\\.com(?:[/?#].*)?$"
+                }
+              ]
             },
             {
               "type": "null"

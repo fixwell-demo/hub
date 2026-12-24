@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { RUNS_DOMAIN } from "../site";
 
 export const slugSchema = z
   .string()
@@ -29,6 +30,23 @@ export const httpsUrlSchema = z
   .string()
   .max(300)
   .regex(HTTPS_URL, { error: URL_MESSAGE, abort: true })
+  .refine(parsesAsHttps, { error: URL_MESSAGE });
+
+// A runs endpoint is fetched by the visitor's browser, which the content security
+// policy allows for the lab's own domain only (default port).
+const RUNS_URL = new RegExp(
+  `^https:\\/\\/(?:[A-Za-z0-9-]+\\.)*${RUNS_DOMAIN.replaceAll(".", "\\.")}(?:[/?#].*)?$`,
+  "u",
+);
+
+export const runsUrlSchema = z
+  .string()
+  .max(300)
+  .regex(HTTPS_URL, { error: URL_MESSAGE, abort: true })
+  .regex(RUNS_URL, {
+    error: `host must be ${RUNS_DOMAIN} or a subdomain of it`,
+    abort: true,
+  })
   .refine(parsesAsHttps, { error: URL_MESSAGE });
 
 export const repoPathSchema = z
@@ -67,7 +85,7 @@ const common = {
   tests: repoPathSchema
     .nullish()
     .meta({ description: "Path of the tests in the repository." }),
-  runs: httpsUrlSchema.nullish().meta({
+  runs: runsUrlSchema.nullish().meta({
     description:
       "Public endpoint that returns the last runs. Its host must be fixwelldemo.com or a subdomain of it.",
   }),

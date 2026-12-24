@@ -1,4 +1,3 @@
-import { isOnRunsDomain, RUNS_DOMAIN } from "../site";
 import { parseShowcase, quote, ShowcaseError } from "./parse";
 import type { ShowcaseEntry, ShowcaseFile } from "./schema";
 
@@ -91,13 +90,7 @@ function crossFileProblems(
       `project: ${quote(project)} is already declared by ${declaredIn}`,
     );
   }
-  entries.forEach(({ skill, runs }, index) => {
-    // `host` keeps a non-default port, which the content security policy would block.
-    if (runs && !isOnRunsDomain(new URL(runs).host)) {
-      problems.push(
-        `entries[${index}].runs: host must be ${RUNS_DOMAIN} or a subdomain of it`,
-      );
-    }
+  entries.forEach(({ skill }, index) => {
     const owner = slugs.get(skill);
     if (owner === undefined) slugs.set(skill, project);
     else if (owner !== project) {
