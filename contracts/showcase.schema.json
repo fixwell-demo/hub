@@ -76,12 +76,19 @@
           ]
         },
         "runs": {
-          "description": "Public endpoint that returns the last runs.",
+          "description": "Public endpoint that returns the last runs. Its host must be fixwelldemo.com or a subdomain of it.",
           "anyOf": [
             {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
+              "allOf": [
+                {
+                  "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
+                },
+                {
+                  "pattern": "^https:\\/\\/(?:[A-Za-z0-9-]+\\.)*fixwelldemo\\.com(?:[/?#].*)?$"
+                }
+              ]
             },
             {
               "type": "null"
@@ -186,12 +193,19 @@
           ]
         },
         "runs": {
-          "description": "Public endpoint that returns the last runs.",
+          "description": "Public endpoint that returns the last runs. Its host must be fixwelldemo.com or a subdomain of it.",
           "anyOf": [
             {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
+              "allOf": [
+                {
+                  "pattern": "^https:\\/\\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9](?::\\d{1,5})?(?:[/?#][^\\s\\p{C}]*)?$"
+                },
+                {
+                  "pattern": "^https:\\/\\/(?:[A-Za-z0-9-]+\\.)*fixwelldemo\\.com(?:[/?#].*)?$"
+                }
+              ]
             },
             {
               "type": "null"

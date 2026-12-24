@@ -1,3 +1,5 @@
+import { RUNS_DOMAIN } from "./site";
+
 interface Options {
   isDev: boolean;
 }
@@ -18,7 +20,8 @@ export function buildCsp({ isDev }: Options): string {
     `style-src 'self'${isDev ? " 'unsafe-inline'" : ""}`,
     "img-src 'self' data:",
     "font-src 'self'",
-    "connect-src 'self'",
+    // The runs viewer fetches from the other projects of the lab.
+    `connect-src 'self' https://${RUNS_DOMAIN} https://*.${RUNS_DOMAIN}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

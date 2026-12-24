@@ -1,0 +1,12 @@
+{
+  "skill": "sample-rls",
+  "runs": [
+    {
+      "at": "2026-12-24T10:10:00Z",
+      "input": "<img src=x onerror=\"document.title='pwned'\">",
+      "output": "\"><script>document.title=\"pwned\"</script>",
+      "duration_ms": 30,
+      "result": "ok"
+    }
+  ]
+}

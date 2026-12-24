@@ -16,7 +16,7 @@ const contracts = [
     name: "runs",
     title: "Runs endpoint response",
     description:
-      "What a project's public runs endpoint (the `runs` URL of a showcase.yml entry) returns. The hub fetches it from the visitor's browser: answer GET over https with JSON, allow the hub's origin with CORS, need no credentials, and mask personal-looking fields. Most recent run first. When the fetch or the validation fails the hub shows \"no runs available\".",
+      "What a project's public runs endpoint (the `runs` URL of a showcase.yml entry) returns. The hub fetches it from the visitor's browser: answer GET over https with JSON, allow the hub's origin with CORS, need no credentials, and mask personal-looking fields. The host must be fixwelldemo.com or a subdomain of it. Most recent run first. The hub reads at most the first 50 runs, shortens text longer than 500 characters and skips runs that do not match. When the fetch fails or nothing usable is left it shows \"No runs available.\"",
     schema: runsResponseSchema,
   },
 ];

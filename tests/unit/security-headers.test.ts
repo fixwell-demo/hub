@@ -28,10 +28,20 @@ describe("buildCsp", () => {
     expect(prod).not.toContain("unsafe-eval");
   });
 
-  it("keeps styles, connections and the fallback same-origin in production", () => {
+  it("keeps styles and the fallback same-origin in production", () => {
     expect(directives(prod).get("style-src")).toEqual(["'self'"]);
-    expect(directives(prod).get("connect-src")).toEqual(["'self'"]);
     expect(directives(prod).get("default-src")).toEqual(["'self'"]);
+  });
+
+  it.each([
+    ["production", prod],
+    ["development", dev],
+  ])("allows connections to the lab's domain only, in %s", (_mode, csp) => {
+    expect(directives(csp).get("connect-src")).toEqual([
+      "'self'",
+      "https://fixwelldemo.com",
+      "https://*.fixwelldemo.com",
+    ]);
   });
 
   it("locks down framing, plugins and the base URL in production", () => {
