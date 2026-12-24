@@ -11,9 +11,9 @@ entries:
     runs:
   - skill: vercel-deployment
     title: The same site deployed on Vercel with preview deployments
-    status: planned
-    url:
-    try:
-    source:
+    status: live
+    url: https://hub-rho-orcin.vercel.app/
+    try: Open the address. It is the same commit as fixwelldemo.com, built by Vercel from the same showcase.yml files. Every pull request in the repository gets its own preview deployment, shown as Vercel's check and comment on the pull request.
+    source: vercel.json
     tests:
     runs:
