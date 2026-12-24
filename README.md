@@ -152,6 +152,13 @@ header and the rate limit.
 
 The running site needs no secrets: `/opt/fixwell/hub/.env` on the server stays empty.
 
+### Vercel
+
+The same commit is also deployed on Vercel through its Git integration: every push
+to `main` becomes a production deployment and every pull request gets a preview
+deployment. `vercel.json` sets the build command to `npm run build:live`, so that
+build reads the organization's repositories as well. Analytics are not enabled.
+
 ## Configuration
 
 Settings come from environment variables. Copy `.env.example` to `.env` and fill it
