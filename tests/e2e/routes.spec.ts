@@ -164,6 +164,9 @@ for (const path of ["/skills/sample-markup", "/"]) {
 
 for (const path of [
   "/skills/no-such-skill",
+  // In the real catalog, not in the test one: the server must use the test catalog
+  // for paths that were not prerendered too.
+  "/skills/nextjs-app-router",
   "/projects/no-such-project",
   "/skills/Bad_Slug",
 ]) {
